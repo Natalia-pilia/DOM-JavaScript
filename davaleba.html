@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOM დავალება — getElementById</title>
+<style>
+  body { font-family: system-ui, "Segoe UI", sans-serif; background: #f4f5f7; color: #222; margin: 0; padding: 24px; transition: background .2s, color .2s; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { margin-top: 0; }
+  .task { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; }
+  .task h2 { font-size: 18px; margin: 0 0 6px; }
+  .task p.desc { margin: 0 0 12px; color: #555; font-size: 14px; }
+  button { padding: 6px 14px; border: 1px solid #888; border-radius: 6px; background: #fafafa; cursor: pointer; font-size: 14px; margin: 2px; }
+  button:hover { background: #e9e9e9; }
+  input, textarea { padding: 6px 8px; border: 1px solid #aaa; border-radius: 6px; font-size: 14px; font-family: inherit; }
+  textarea { width: 100%; box-sizing: border-box; height: 70px; }
+  .box { width: 120px; height: 80px; background: #4a90d9; border-radius: 8px; margin-top: 10px; }
+  .hidden { display: none; }
+  .result { font-weight: bold; margin-top: 8px; min-height: 1.2em; }
+  #count { display: inline-block; min-width: 40px; text-align: center; font-size: 24px; font-weight: bold; }
+ 
+  /* მუქი რეჟიმი (დავალება 10) */
+  body.dark { background: #1e1f22; color: #eee; }
+  body.dark .task { background: #2b2d31; border-color: #444; }
+  body.dark .task p.desc { color: #aaa; }
+</style>
+</head>
+<body>
+<div class="wrap">
+ 
+  <h1>DOM მანიპულაცია — დავალება</h1>
+ 
+  <!-- დავალება 1 -->
+  <div class="task">
+    <h2>1. სათაურის შეცვლა</h2>
+    <p class="desc">ღილაკზე დაჭერისას სათაურის ტექსტი შეიცვალოს „ახალი სათაური“-თ.</p>
+    <h3 id="title">ძველი სათაური</h3>
+    <button id="changeTitleBtn">შეცვალე სათაური</button>
+  </div>
+ 
+  <!-- დავალება 2 -->
+  <div class="task">
+    <h2>2. ტექსტის ფერი</h2>
+    <p class="desc">თითოეულმა ღილაკმა ტექსტი თავის ფერად გააფერადოს (style.color).</p>
+    <p id="colorText">ეს ტექსტი ფერს შეიცვლის</p>
+    <button id="redBtn">წითელი</button>
+    <button id="greenBtn">მწვანე</button>
+    <button id="blueBtn">ლურჯი</button>
+  </div>
+ 
+  <!-- დავალება 3 -->
+  <div class="task">
+    <h2>3. მისალმება</h2>
+    <p class="desc">წაიკითხე ველში ჩაწერილი სახელი და გამოიტანე: „გამარჯობა, [სახელი]!“. თუ ველი ცარიელია, გამოიტანე: „გთხოვ, შეიყვანე სახელი“.</p>
+    <input type="text" id="nameInput" placeholder="შენი სახელი">
+    <button id="greetBtn">მისალმება</button>
+    <p class="result" id="greeting"></p>
+  </div>
+ 
+  <!-- დავალება 4 -->
+  <div class="task">
+    <h2>4. მთვლელი</h2>
+    <p class="desc">„+“ რიცხვს ზრდის 1-ით, „−“ ამცირებს 1-ით, „განულება“ აბრუნებს 0-ზე.</p>
+    <button id="minusBtn">−</button>
+    <span id="count">0</span>
+    <button id="plusBtn">+</button>
+    <button id="resetBtn">განულება</button>
+  </div>
+ 
+  <!-- დავალება 5 -->
+  <div class="task">
+    <h2>5. დამალვა / ჩვენება</h2>
+    <p class="desc">ღილაკმა ლურჯი ყუთი დამალოს ან აჩვენოს (classList.toggle("hidden")). ღილაკის წარწერაც შეიცვალოს: „დამალვა“ ↔ „ჩვენება“.</p>
+    <button id="toggleBtn">დამალვა</button>
+    <div class="box" id="box"></div>
+  </div>
+ 
+  <!-- დავალება 6 -->
+  <div class="task">
+    <h2>6. ორი რიცხვის ჯამი</h2>
+    <p class="desc">შეკრიბე ორი ველის მნიშვნელობა და გამოიტანე შედეგი. ყურადღება: input-ის value ყოველთვის ტექსტია!</p>
+    <input type="number" id="num1" placeholder="პირველი">
+    +
+    <input type="number" id="num2" placeholder="მეორე">
+    <button id="sumBtn">=</button>
+    <p class="result" id="sumResult"></p>
+  </div>
+ 
+  <!-- დავალება 7 -->
+  <div class="task">
+    <h2>7. შრიფტის ზომა</h2>
+    <p class="desc">„A+“ ტექსტს ზრდის 2px-ით, „A−“ ამცირებს 2px-ით. საწყისი ზომაა 16px.</p>
+    <button id="smallerBtn">A−</button>
+    <button id="biggerBtn">A+</button>
+    <p id="sizeText" style="font-size: 16px;">მე ვიზრდები და ვპატარავდები</p>
+  </div>
+ 
+  <!-- დავალება 8 -->
+  <div class="task">
+    <h2>8. სიაში დამატება</h2>
+    <p class="desc">ველში ჩაწერილი ტექსტი დაემატოს სიას ახალ &lt;li&gt;-ად (createElement, appendChild). დამატების მერე ველი გასუფთავდეს. ცარიელი ტექსტი არ დაამატო.</p>
+    <input type="text" id="itemInput" placeholder="მაგ.: პური">
+    <button id="addBtn">დამატება</button>
+    <ul id="list"></ul>
+  </div>
+ 
+  <!-- დავალება 9 -->
+  <div class="task">
+    <h2>9. სიმბოლოების მთვლელი</h2>
+    <p class="desc">წერის დროს ცოცხლად აჩვენე, რამდენი სიმბოლოა ჩაწერილი (მოვლენა "input").</p>
+    <textarea id="message" placeholder="დაწერე რამე..."></textarea>
+    <p>სიმბოლოები: <span id="charCount">0</span></p>
+  </div>
+ 
+  <!-- დავალება 10 -->
+  <div class="task">
+    <h2>10. მუქი რეჟიმი</h2>
+    <p class="desc">ღილაკმა body-ს დაამატოს ან მოაშოროს კლასი "dark" (document.body.classList.toggle).</p>
+    <button id="themeBtn">🌙 მუქი რეჟიმი</button>
+  </div>
+ 
+  <!-- დავალება 11 (ბონუსი) -->
+  <div class="task">
+    <h2>11. ბონუსი: ყველა ხილის მონიშვნა</h2>
+    <p class="desc">document.querySelectorAll(".fruit")-ით აიღე ყველა ხილი და თითოეულს ყვითელი ფონი მიეცი (forEach).</p>
+    <ul>
+      <li class="fruit">ვაშლი</li>
+      <li class="fruit">მსხალი</li>
+      <li>სტაფილო</li>
+      <li class="fruit">ბანანი</li>
+      <li>კარტოფილი</li>
+    </ul>
+    <button id="highlightBtn">მონიშნე ხილი</button>
+  </div>
+ 
+</div>
+ 
+<script>
+  // ============================================================
+  // შენი კოდი დაწერე აქ.
+  // ნიმუში (დავალება 1-ის მსგავსი):
+  //
+  //   const btn = document.getElementById("someBtn");
+  //   const el  = document.getElementById("someElement");
+  //   btn.addEventListener("click", function () {
+  //     el.textContent = "ახალი ტექსტი";
+  //   });
+
+    
+  // ============================================================
+ 
+ 
+  // დავალება 1: სათაურის შეცვლა
+  // id-ები: "title", "changeTitleBtn"
+  // მინიშნება: element.textContent = "..."
+
+    const btn = document.getElementById("changeTitleBtn");
+    const el  = document.getElementById("title");
+    btn.addEventListener("click", function () {
+        el.textContent = "ახალი სათაური";
+    });
+ 
+ 
+  // დავალება 2: ტექსტის ფერი
+  // id-ები: "colorText", "redBtn", "greenBtn", "blueBtn"
+  // მინიშნება: element.style.color = "red"
+
+    const text = document.getElementById("colorText");
+    const red_button = document.getElementById("redBtn");
+    const green_button = document.getElementById("greenBtn");
+    const blue_button = document.getElementById("blueBtn");
+    
+    red_button.addEventListener("click", function () {
+        textContent = text.style.color = "red";
+    });
+
+    green_button.addEventListener("click", function () {
+        textContent = text.style.color = "green";
+    });
+
+    blue_button.addEventListener("click", function () {
+        textContent = text.style.color = "blue";
+    });
+ 
+ 
+  // დავალება 3: მისალმება
+  // id-ები: "nameInput", "greetBtn", "greeting"
+  // მინიშნება: input.value; ცარიელის შესამოწმებლად: if (name === "")
+
+    const input = document.getElementById("nameInput");
+    const greet_button = document.getElementById("greetBtn");
+    const greeting = document.getElementById("greeting");
+
+    greet_button.addEventListener("click", function () {
+        if(input.value == ""){
+            greeting.textContent = "გთხოვ, შეიყვანე სახელი";
+        } else {
+            greeting.textContent = `გამარჯობა,  ${input.value}!`;
+        }
+    });
+
+
+
+  // დავალება 4: მთვლელი
+  // id-ები: "count", "minusBtn", "plusBtn", "resetBtn"
+  // მინიშნება: შექმენი ცვლადი let count = 0; და ყოველ ჯერზე ჩაწერე span-ში
+
+  const minusBtn = document.getElementById("minusBtn");
+  const plusBtn = document.getElementById("plusBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const countSpan = document.getElementById("count");
+
+  let count = 0;
+
+  minusBtn.addEventListener("click", function () {
+    count -= 1;
+    countSpan.textContent = count;
+  });
+
+  plusBtn.addEventListener("click", function () {
+    count += 1;
+    countSpan.textContent = count;
+  });
+
+  resetBtn.addEventListener("click", function () {
+    count = 0;
+    countSpan.textContent = count;
+  });
+
+
+
+
+ 
+ 
+  // დავალება 5: დამალვა / ჩვენება
+  // id-ები: "box", "toggleBtn"
+  // მინიშნება: box.classList.toggle("hidden"); box.classList.contains("hidden")
+ 
+    const box = document.getElementById("box");
+    const toggleBtn = document.getElementById("toggleBtn");
+    let visibility = true;
+
+    toggleBtn.addEventListener("click", function () {
+        box.style.display = visibility ? "none" : "block";
+        visibility = !visibility
+        toggleBtn.textContent = visibility ? "დამალვა" : "ჩვენება";
+    });
+
+    
+
+ 
+  // დავალება 6: ორი რიცხვის ჯამი
+  // id-ები: "num1", "num2", "sumBtn", "sumResult"
+  // მინიშნება: Number(input.value), თორემ "2" + "3" = "23"
+
+    const num_1 = document.getElementById("num1");
+    const num_2 = document.getElementById("num2");
+    const sumBtn = document.getElementById("sumBtn");
+    const result = document.getElementById("sumResult");
+
+    sumBtn.addEventListener("click", function () {
+        result.textContent = Number(num_1.value) + Number(num_2.value);
+    })
+ 
+ 
+  // დავალება 7: შრიფტის ზომა
+  // id-ები: "sizeText", "biggerBtn", "smallerBtn"
+  // მინიშნება: let size = 16; element.style.fontSize = size + "px"
+
+    const smallerBtn = document.getElementById("smallerBtn");
+    const biggerBtn = document.getElementById("biggerBtn");
+    const sizeText = document.getElementById("sizeText");
+
+    let size = 16
+
+    smallerBtn.addEventListener("click", function () {
+      size -= 2
+      sizeText.style.fontSize = size + "px";
+    });
+
+    biggerBtn.addEventListener("click", function () {
+      size += 2
+        sizeText.style.fontSize = size + "px";
+    });
+ 
+ 
+  // დავალება 8: სიაში დამატება
+  // id-ები: "itemInput", "addBtn", "list"
+  // მინიშნება: const li = document.createElement("li"); list.appendChild(li);
+
+  const itemInput = document.getElementById("itemInput");
+  const addBtn = document.getElementById("addBtn");
+  const list = document.getElementById("list");
+  
+  addBtn.addEventListener("click", function () {
+    if(itemInput.value === ""){
+      return
+    }
+    const li = document.createElement("li"); 
+    list.appendChild(li);
+    li.textContent = `${itemInput.value}`;
+    itemInput.value = "";
+  });
+
+ 
+ 
+  // დავალება 9: სიმბოლოების მთვლელი
+  // id-ები: "message", "charCount"
+  // მინიშნება: textarea.addEventListener("input", ...); textarea.value.length
+
+  const message = document.getElementById("message");
+  const charCount = document.getElementById("charCount");
+
+  message.addEventListener("input", function () {
+    charCount.textContent = message.value.length
+  });
+ 
+  // დავალება 10: მუქი რეჟიმი
+  // id: "themeBtn"
+  // მინიშნება: document.body.classList.toggle("dark")
+
+    const themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", function () {
+        document.body.classList.toggle("dark");
+    })
+ 
+ 
+  // დავალება 11 (ბონუსი): ყველა ხილის მონიშვნა
+  // id: "highlightBtn"; ელემენტები: კლასით ".fruit"
+  // მინიშნება: document.querySelectorAll(".fruit").forEach(function (item) { ... })
+
+  const highlightBtn = document.getElementById("highlightBtn")
+  highlightBtn.addEventListener("click", function () {
+    document.querySelectorAll(".fruit").forEach(function (item) {
+      item.style.backgroundColor = "yellow";
+    });
+  })
+ 
+</script>
+</body>
+</html>
